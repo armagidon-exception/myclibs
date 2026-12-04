@@ -10,7 +10,6 @@ slice_t new_slice(size_t len, const uint8_t ptr[static len]) {
 }
 
 slice_t slice_from_cstr(const char ptr[static 1]) {
-    myclibs_check(ptr, "String must not be null");
     return new_slice(strlen(ptr), (const uint8_t *)ptr);
 }
 
