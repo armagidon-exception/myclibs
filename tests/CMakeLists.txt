@@ -1,0 +1,6 @@
+foreach(name IN ITEMS arena mempool slice dynarr)
+    add_executable(test_${name} test_${name}.c)
+    target_link_libraries(test_${name} PRIVATE myclibs)
+    myclibs_set_compile_options(test_${name})
+    add_test(NAME ${name} COMMAND test_${name})
+endforeach()
